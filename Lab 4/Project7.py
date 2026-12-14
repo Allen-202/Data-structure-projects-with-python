@@ -3,7 +3,7 @@ class ShoppingCart:
         self.cart = {}
         self.tax_rate = tax_rate
 
-    # 1 & 9. Add a product (prevents duplicate entries by updating quantity)
+    # Add a product (prevents duplicate entries by updating quantity)
     def add_product(self, product_id, name, price, quantity=1):
         if quantity <= 0:
             return False
@@ -17,14 +17,14 @@ class ShoppingCart:
         }
         return True
 
-    # 2. Remove a product
+    # Remove a product
     def remove_product(self, product_id):
         if product_id in self.cart:
             del self.cart[product_id]
             return True
         return False
 
-    # 3. Change quantity
+    # Change quantity
     def change_quantity(self, product_id, new_quantity):
         if product_id not in self.cart:
             return False
@@ -34,7 +34,7 @@ class ShoppingCart:
         self.cart[product_id]["quantity"] = new_quantity
         return True
 
-    # 4. Display cart
+    # Display cart
     def display_cart(self):
         if not self.cart:
             print("Your cart is empty.")
@@ -43,22 +43,22 @@ class ShoppingCart:
             line_total = item["price"] * item["quantity"]
             print(f"{product_id} - {item['name']} | Price: {item['price']} | Qty: {item['quantity']} | Total: {line_total}")
 
-    # 5. Calculate subtotal
+    # Calculate subtotal
     def calculate_subtotal(self):
         subtotal = 0
         for item in self.cart.values():
             subtotal += item["price"] * item["quantity"]
         return subtotal
 
-    # 6. Calculate tax
+    # Calculate tax
     def calculate_tax(self):
         return self.calculate_subtotal() * self.tax_rate
 
-    # 7. Calculate total
+    # Calculate total
     def calculate_total(self):
         return self.calculate_subtotal() + self.calculate_tax()
 
-    # 8. Search for a product
+    # Search for a product
     def search_product(self, product_id):
         if product_id in self.cart:
             return self.cart[product_id]

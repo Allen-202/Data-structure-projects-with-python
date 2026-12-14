@@ -2,7 +2,7 @@ class HospitalSystem:
     def __init__(self):
         self.patients = {}
 
-    # 1. Register a patient
+    # Register a patient
     def register_patient(self, patient_id, name, age, department, diagnosis, priority):
         if patient_id in self.patients:
             return False
@@ -16,13 +16,13 @@ class HospitalSystem:
         }
         return True
 
-    # 2. Search for a patient
+    # Search for a patient
     def search_patient(self, patient_id):
         if patient_id in self.patients:
             return self.patients[patient_id]
         return None
 
-    # 3. Update patient information
+    # Update patient information
     def update_patient(self, patient_id, name=None, age=None, department=None, diagnosis=None, priority=None, treated=None):
         if patient_id not in self.patients:
             return False
@@ -41,14 +41,14 @@ class HospitalSystem:
             record["treated"] = treated
         return True
 
-    # 4. Remove a patient
+    # Remove a patient
     def remove_patient(self, patient_id):
         if patient_id in self.patients:
             del self.patients[patient_id]
             return True
         return False
 
-    # 5. Display patients
+    # Display patients
     def display_patients(self):
         if not self.patients:
             print("No patients registered.")
@@ -57,7 +57,7 @@ class HospitalSystem:
             status = "Treated" if info["treated"] else "Waiting"
             print(f"{patient_id} - {info['name']} | Age: {info['age']} | Dept: {info['department']} | Diagnosis: {info['diagnosis']} | Priority: {info['priority']} | {status}")
 
-    # 6. Identify patients according to priority (either a specific level or sorted by priority)
+    # Identify patients according to priority 
     def patients_by_priority(self, priority=None):
         if priority is not None:
             matched = []
@@ -66,11 +66,11 @@ class HospitalSystem:
                     matched.append((patient_id, info))
             return matched
 
-        # Sort all patients by priority value (assuming lower number = higher priority, e.g., 1 is highest)
+        # Sort all patients by priority value 
         sorted_list = sorted(self.patients.items(), key=lambda item: item[1]["priority"])
         return sorted_list
 
-    # 7. Display patients waiting for treatment
+    # Display patients waiting for treatment
     def display_waiting_patients(self):
         waiting = []
         for patient_id, info in self.patients.items():

@@ -170,8 +170,8 @@ class StudentInfoSystem:
 
 
 sys = StudentInfoSystem()
-sys.add_student("CS001", "John", "Computer Science", 3)
-sys.add_student("CS002", "Mary", "Computer Science", 3)
+sys.add_student("CS001", "Willie", "Computer Science", 3)
+sys.add_student("CS002", "Paul", "Computer Science", 3)
 
 sys.add_course("DSA")
 sys.add_course("Database")
